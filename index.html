@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Repaso CCSE 2027</title>
+<meta name="theme-color" content="#7A1E35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CCSE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400..700&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box}html{background:var(--bg)}body{margin:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<style>
+/* Layout: una sola columna estrecha tipo app (máx. 34rem); en el móvil lo principal cabe en una pantalla */
+:root{
+  --bg:#F2F3F6; --surface:#FFFFFF; --ink:#141A2B; --muted:#5C6476; --line:#DADEE7;
+  --accent:#7A1E35; --accent-ink:#FFFFFF; --accent-soft:#F5E8EC;
+  --gold:#B8891A; --gold-soft:#F7EED6;
+  --ok:#1C7A4B; --ok-soft:#E2F3E9; --bad:#C2391D; --bad-soft:#FBE5E0;
+  --master:#1C7A4B; --learn:#D3A72C; --new:#CDD3DE;
+  --font-ui:"Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E121B; --surface:#171D29; --ink:#E8EBF2; --muted:#9AA2B3; --line:#293142;
+    --accent:#DA6D89; --accent-ink:#1B0B12; --accent-soft:#3A1E29;
+    --gold:#E3B94F; --gold-soft:#3A3120;
+    --ok:#55C98D; --ok-soft:#153125; --bad:#FF7B5F; --bad-soft:#3C1D17;
+    --master:#55C98D; --learn:#E3B94F; --new:#394256;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E121B; --surface:#171D29; --ink:#E8EBF2; --muted:#9AA2B3; --line:#293142;
+  --accent:#DA6D89; --accent-ink:#1B0B12; --accent-soft:#3A1E29;
+  --gold:#E3B94F; --gold-soft:#3A3120;
+  --ok:#55C98D; --ok-soft:#153125; --bad:#FF7B5F; --bad-soft:#3C1D17;
+  --master:#55C98D; --learn:#E3B94F; --new:#394256;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.app{max-width:34rem;margin:0 auto;padding-block:10px 28px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.stamp{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--accent);border:1.5px solid var(--accent);border-radius:5px;padding:1px 6px}
+.sync{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;text-align:right}
+.sync::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--new);flex:none}
+.sync[data-k="ok"]::before{background:var(--ok)}
+.sync[data-k="guardando"]::before,.sync[data-k="conectando"]::before{background:var(--gold)}
+.sync[data-k="offline"]::before{background:var(--bad)}
+#view{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{font-size:11.5px;text-transform:none;letter-spacing:0;background:var(--gold-soft);color:var(--ink);border-radius:999px;padding:2px 9px;font-weight:600;white-space:nowrap}
+.big{display:flex;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap}
+.num{font-size:54px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num.hecho{color:var(--ok)}
+.unit{font-size:17px;font-weight:600}
+.sub{margin:6px 0 14px;color:var(--muted);font-size:13.5px}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);width:100%;font-size:17px;min-height:52px}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);padding:6px 8px;min-height:36px;font-weight:600}
+.btn.peligro{color:var(--bad);border-color:var(--bad-soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1 1 9rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--new)}
+.seg{display:block;height:100%}
+.seg.m{background:var(--master)} .seg.l{background:var(--learn)} .seg.n{background:var(--new)}
+.prog-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.prog-head b{font-size:14px}
+.prog-head span{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.temas{display:flex;flex-direction:column;margin-top:10px;border-top:1px solid var(--line)}
+.tema{display:grid;grid-template-columns:18px minmax(0,1fr) 64px 34px 10px;align-items:center;gap:10px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:0}
+.tema:last-child{border-bottom:0}
+.tema:hover .tt{color:var(--accent)}
+.tn{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.tt{font-size:13.5px;font-weight:600;min-width:0}
+.tt small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.tema .bar{height:6px}
+.tp{font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.chev{color:var(--muted);font-size:14px}
+.acciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.accion{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;min-height:62px;font-size:14px}
+.accion small{font-weight:400;color:var(--muted);font-size:11.5px}
+.ajustes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+select,input{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;width:100%;min-width:0}
+.como{font-size:13px;color:var(--muted)}
+.como summary{cursor:pointer;font-weight:600;color:var(--ink);padding:2px 0}
+.como ol{margin:8px 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+/* Pregunta */
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qtitle{font-weight:600;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qcount{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.thin{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.thin span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.qmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.code{font-family:var(--font-mono);font-weight:500;color:var(--accent)}
+.tag{margin-left:auto;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 9px;font-weight:600;font-size:11px}
+.tag.nueva{background:var(--gold-soft);color:var(--ink)}
+.qtext{font-size:clamp(19px,5vw,23px);line-height:1.3;font-weight:650;margin:0;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font:inherit;font-size:16.5px;line-height:1.35;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;min-height:52px;transition:background .15s,border-color .15s,opacity .15s}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt:disabled{cursor:default}
+.letter{font-family:var(--font-mono);font-size:13px;width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.otext{min-width:0;padding-top:1px}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
+.opt.ok .letter{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opt.bad .letter{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.opt.dim{opacity:.45}
+.opt.sel{background:var(--accent-soft);border-color:var(--accent)}
+.opt.sel .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fb{font-size:14.5px;display:flex;flex-direction:column;gap:8px}
+.fb:empty{display:none}
+.fb .ok{color:var(--ok);font-weight:700}
+.fb .bad{color:var(--bad);font-weight:700}
+.fb .nota{color:var(--muted);font-size:13px}
+.keys{font-size:11.5px;color:var(--muted);text-align:center;margin:0}
+@media (hover:none){.keys{display:none}}
+/* Simulacro */
+.grid25{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
+.cell{aspect-ratio:1;max-width:100%;font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:0;cursor:pointer}
+.cell.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px}
+.reloj{font-family:var(--font-mono);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reloj.low{color:var(--bad)}
+.nav{display:flex;gap:8px}
+.nav .btn{flex:1}
+.aviso{background:var(--gold-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:8px}
+/* Resultado */
+.veredicto{display:inline-block;font-weight:700;border-radius:8px;padding:3px 10px;font-size:14px}
+.apto{background:var(--ok-soft);color:var(--ok)}
+.noapto{background:var(--bad-soft);color:var(--bad)}
+.portema{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.portema div{background:var(--bg);border-radius:10px;padding:8px 6px;text-align:center;font-size:11.5px;color:var(--muted);min-width:0}
+.portema b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.fallo{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.fallo .tu{color:var(--bad);text-decoration:line-through}
+.fallo .bien{color:var(--ok);font-weight:600}
+.sims{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.sims span{font-size:11px;font-variant-numeric:tabular-nums;border-radius:6px;padding:1px 6px;font-weight:600}
+/* Lista */
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{font:inherit;font-size:12.5px;font-weight:600;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:32px}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lista{display:flex;flex-direction:column}
+.item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;margin-top:7px;background:var(--new)}
+.dot.m{background:var(--master)} .dot.l{background:var(--learn)}
+.itxt{min-width:0}
+.iq{font-size:14px}
+.ia{font-size:13.5px;font-weight:600;color:var(--ok);margin-top:2px}
+.cuenta{font-size:12px;color:var(--muted)}
+h1,h2,h3{text-wrap:balance}
+@media (max-width:380px){.acciones{grid-template-columns:1fr 1fr}.num{font-size:46px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="stamp">CCSE</span><span>Repaso 2027</span></div>
+    <span id="sync" class="sync" data-k="local" aria-live="polite">Progreso guardado aquí</span>
+  </header>
+  <main id="view"></main>
+</div>
+
+<script type="application/json" id="banco">[["1001","España es…",["una monarquía parlamentaria.","una república federal.","una monarquía federal."],0],["1002","La ley fundamental de España se llama…",["Constitución.","Ley básica.","Ordenamiento esencial."],0],["1003","Según la Constitución española, la soberanía nacional reside en…",["el pueblo español.","el Gobierno del Estado.","el Congreso de los Diputados."],0],["1004","El Instituto de las Mujeres es…",["una institución europea.","un organismo español.","una ONG."],1],["1005","¿Cuándo puedo hacer los trámites en la sede electrónica?",["En cualquier horario.","Únicamente por la mañana.","De lunes a viernes."],0],["1006","El castellano o español es lengua oficial…",["en toda España.","solo donde no hay otras lenguas.","en toda la península ibérica."],0],["1007","¿Cuál de estas fuerzas de seguridad es de ámbito autonómico?",["Policía local.","Guardia Civil.","Policía Foral de Navarra."],2],["1008","¿Qué fuerza de seguridad está en toda España?",["La Policía Foral de Navarra.","El Cuerpo Nacional de Policía.","Los Mossos d’Esquadra."],1],["1009","En la Constitución se establece la separación de poderes: el poder ejecutivo, el legislativo y el…",["judicial.","informativo.","político."],0],["1010","La bandera de España debe utilizarse…",["solo los días de fiesta oficial.","en todos los edificios públicos.","solo en actos del Gobierno español."],1],["1011","¿Quién es el jefe del Estado en España?",["El presidente del Gobierno.","El rey.","El ministro de Economía."],1],["1012","La gestión de la sanidad es competencia…",["del Estado.","de las comunidades autónomas.","de los ayuntamientos."],1],["1013","¿Quién fue el primer presidente del Gobierno de España en democracia?",["Mariano Rajoy.","Adolfo Suárez.","José Luis Rodríguez Zapatero."],1],["1014","¿Cuál de estos organismos se encarga de interpretar la Constitución?",["El Poder Constitucional.","El Tribunal Constitucional.","El Consejo General del Poder Judicial."],1],["1015","¿Quién modera el funcionamiento de las instituciones españolas?",["El presidente del Gobierno.","El rey.","El director de la Real Academia Española."],1],["1016","¿Cómo se llama la cámara de representación territorial en España?",["Senado.","Diputación permanente.","Congreso de los Diputados."],0],["1017","¿Qué se necesita para hacer trámites por internet con la Administración?",["Un pasaporte válido.","Una firma electrónica.","Una firma en papel."],1],["1018","¿Cómo se aprobó la Constitución?",["Por imposición legal.","Por referéndum.","Por el Tribunal Constitucional."],1],["1019","¿Cómo se llama la ley más importante de cada comunidad autónoma?",["Estatuto de Autonomía.","Normativa autonómica.","Ley de la comunidad."],0],["1020","Las instalaciones culturales y deportivas públicas son competencia del…",["Ayuntamiento.","Ministerio de Educación, Formación Profesional y Deportes.","Ministerio de Igualdad."],0],["1021","¿Quién dirige la administración militar de España?",["Los ayuntamientos.","El Gobierno.","Las Cortes Generales."],1],["1022","¿Qué hay en las Islas Baleares, en vez de diputaciones?",["Cabildos.","Consejos insulares.","Centros de diputados."],1],["1023","¿Qué ciudad tiene más habitantes?",["Sevilla.","Barcelona.","Zaragoza."],1],["1024","Las Cortes Generales representan…",["al pueblo español.","a los partidos políticos.","a los ministros."],0],["1025","El Congreso de los Diputados y el Senado constituyen el poder…",["ejecutivo.","legislativo.","judicial."],1],["1026","¿Cómo pueden los ciudadanos proponer nuevas leyes al Congreso?",["Con el apoyo de 500 000 ciudadanos.","Solicitándolo al rey.","Creando una asociación."],0],["1027","¿Cuántas comunidades autónomas hay en España?",["8.","17.","25."],1],["1028","Los colores de la bandera española son…",["blanco y rojo.","rojo y amarillo.","amarillo y blanco."],1],["1029","¿Dónde está la sede del Gobierno de España?",["En Madrid.","En Barcelona.","En Sevilla."],0],["1030","La bandera azul con 12 estrellas amarillas en círculo es la bandera …",["de la Unión Europea.","del Parlamento Europeo.","de la Comisión de Europa."],0],["1031","En las elecciones municiales se vota a…",["alcaldes y concejales","ministros y ministras.","diputados y senadores."],0],["1032","¿Qué lengua es oficial en el País Vasco?",["El bable.","El aragonés.","El euskera."],2],["1033","Todos los españoles tienen el deber de conocer la lengua…",["autonómica del Estado.","oficial del Estado.","local del Estado."],1],["1034","El aranés es una lengua cooficial que se habla en …",["Cataluña.","La Rioja.","Aragón."],0],["1035","Las instituciones de una comunidad autónoma son: el consejo de gobierno, el presidente y…",["el ayuntamiento.","la asamblea legislativa.","la delegación de gobierno."],1],["1036","¿Cuál de estas opciones es una lengua cooficial en alguna comunidad autónoma?",["El gallego.","El aragonés.","El murciano."],0],["1037","¿Qué institución tiene como fin la promoción de la enseñanza de la lengua española y la difusión de la cultura en español?",["El Instituto Nacional de Administración Pública.","El Instituto Nacional de Estadística.","El Instituto Cervantes."],2],["1038","¿Qué institución regula las normas de la lengua española?",["El Institut Ramon Llull.","El Instituto Cervantes.","La Real Academia Española."],2],["1039","¿Dónde vive el presidente del Gobierno?",["En el Palacio Real.","En el Palacio de la Zarzuela.","En el Palacio de la Moncloa."],2],["1040","¿Cuál de los siguientes cuerpos forma parte de las Fuerzas Armadas de España?",["La Policía Foral.","La Guardia Civil.","El Ejército del Aire."],2],["1041","¿Quiénes forman parte del Gobierno?",["Los ministros.","Los concejales.","Los alcaldes."],0],["1042","España es un…",["estado social y democrático de Derecho.","estado libre asociado.","estado confederado."],0],["1043","¿Cuál de las siguientes siglas corresponde a un partido político?",["PP.","PIB.","UE."],0],["1044","¿Qué título tiene la futura reina, hija del rey?",["Princesa de Asturias.","Princesa de Aragón.","Duquesa de Alba."],0],["1045","¿Con qué rey se restaura la democracia en España después del régimen de Franco?",["Con Carlos III.","Con Alfonso XIII.","Con Juan Carlos I."],2],["1046","¿En qué año se aprobó la Constitución española?",["En 1957.","En 1978.","En 2001."],1],["1047","¿Cuántas comunidades autónomas tienen su propia bandera?",["Ninguna.","Todas.","Las que tienen una lengua cooficial."],1],["1048","¿Qué organismo oficial atiende las quejas de los ciudadanos por el mal funcionamiento de las administraciones?",["La Oficina de Atención al Consumidor.","La Policía Nacional.","El Defensor del Pueblo."],2],["1049","¿Qué lugar ocupa España entre los países de la Unión Europea por su extensión?",["El primero.","El tercero.","El segundo."],2],["1050","¿A cuál de las siguientes organizaciones internacionales pertenece España?",["Comunidad de Estados Independientes (CEI).","Fondo Monetario Internacional (FMI).","Unión Económica Euroasiática (UEE)."],1],["1051","En la organización de la Administración se distinguen tres niveles: central, autonómica y…",["estatal.","regional.","local."],2],["1052","El poder legislativo corresponde...",["al presidente y los ministros.","a los jueces y magistrados.","a los diputados y senadores."],2],["1053","¿Dónde vive el rey?",["En el Palacio de la Moneda.","En el Palacio de la Zarzuela.","En el Palacio de la Moncloa."],1],["1054","El nombre oficial del parlamento español es…",["Cortes Generales.","Congreso de los Diputados.","Senado."],0],["1055","El Instituto de Comercio Exterior de España, el Instituto de las Mujeres y la Dirección General de Tráfico…",["son organismos autónomos.","dependen de ministerios.","son organismos internacionales."],1],["1056","¿Quién puede reinar en España?",["Solo los hombres.","Solo las mujeres.","Tanto los hombres como las mujeres."],2],["1057","El Tribunal de Cuentas depende…",["de la Presidencia del Gobierno.","de las Cortes Generales.","del Ministerio de Hacienda."],1],["1058","¿Quién es la tercera autoridad del Estado, después del rey y el presidente del Gobierno?",["El presidente del Senado.","El ministro de Economía.","El presidente del Congreso de los Diputados."],2],["1059","¿Qué lengua cooficial se habla en las Islas Baleares?",["Gallego.","Catalán.","Euskera."],1],["1060","La Constitución defiende valores tales como la libertad, la igualdad, el pluralismo político y…",["la justicia.","la solidaridad.","la fraternidad."],0],["1061","Cuando una ley ya está aprobada, ¿qué necesita para poder aplicarse?",["Nada.","Normas que la desarrollen.","Ser revisada por el Parlamento."],1],["1062","¿Cuál es la población actual de España?",["Alrededor de 40 millones.","Alrededor de 50 millones.","Alrededor de 60 millones."],1],["1063","¿Cuál de estos es un órgano consultivo del Gobierno de España?",["El Parlamento Europeo.","El Consejo de Estado.","El Tribunal Constitucional."],1],["1064","¿Quién dirige la política interior y exterior de España?",["El rey.","El Gobierno.","El Congreso de los Diputados."],1],["1065","El Defensor del Pueblo depende…",["del Consejo de Ministros.","del Tribunal de Cuentas.","de las Cortes Generales."],2],["1066","El Instituto Etxepare se encarga de la promoción y la enseñanza del…",["euskera y la cultura vasca.","bable y la cultura asturiana.","gallego y la cultura galaica."],0],["1067","¿Cuál de estas ciudades se encuentra entre las 10 más pobladas de España?",["Cádiz.","Málaga.","Albacete."],1],["1068","¿Quién puede realizar trámites en línea ante la Administración Pública?",["Jueces y magistrados.","Cualquier ciudadano.","Abogados colegiados."],1],["1069","¿Cómo se llama el rey de España?",["Juan Carlos I.","Felipe VI.","Alfonso XIII."],1],["1070","¿Cómo se llama el órgano de gobierno de los jueces y magistrados?",["Tribunal Supremo.","Consejo General del Poder Judicial.","Consejo de Estado."],1],["1071","¿Quién aprueba los presupuestos generales del Estado?",["Las Cortes Generales.","El Tribunal de Cuentas.","El Gobierno de España."],0],["1072","La Constitución española es…",["la ley fundamental.","parte de otra ley.","una ley secundaria."],0],["1073","Las Cortes Generales están compuestas por el Senado y…",["el Congreso de los Diputados.","el Tribunal Supremo.","el Consejo de Estado."],0],["1074","¿Quién elabora las leyes?",["El poder ejecutivo.","El poder legislativo.","El poder judicial."],1],["1075","La defensa de la integridad territorial de España corresponde a…",["la Policía Nacional y la Guardia Civil.","las Fuerzas Armadas.","la Policía Nacional y las policías autonómicas."],1],["1076","El Ejército español participa desde 1989 en misiones de paz de la…",["Organización de Estados Iberoamericanos (OEI).","Unión Europea Occidental (UEO).","Organización de las Naciones Unidas (ONU)."],2],["1077","¿Quién vigila puertos y aeropuertos, fronteras y costas?",["La Guardia Civil.","La Policía local.","La Policía Nacional."],0],["1078","¿Quién hace el control de pasaportes en las fronteras de España?",["La Guardia Civil.","La Policía local.","La Policía Nacional."],2],["1079","¿Cuál de los siguientes políticos ha sido presidente del Gobierno en España?",["Manuel Fraga.","José María Aznar.","Yolanda Díaz."],1],["1080","¿Cómo se llama la policía autonómica de Cataluña?",["Guardia Civil.","Ertzaintza.","Mossos d'Esquadra."],2],["1081","¿Cómo se llama la policía autonómica del País Vasco?",["Ertzaintza.","Guardia Civil.","Mossos d'Esquadra."],0],["1082","¿Desde qué año es rey Felipe VI?",["Desde 1975.","Desde 2014.","Desde 2020."],1],["1083","¿Quién regula el tráfico en los pueblos y ciudades?",["La Guardia Civil.","Protección Civil.","La Policía Local."],2],["1084","¿Quién puede presentar una queja al Defensor del Pueblo?",["Solo los ciudadanos legalmente residentes.","Solo los españoles mayores de 18 años.","Todos los ciudadanos, españoles o extranjeros."],2],["1085","En España el voto en las elecciones es…",["un derecho.","un deber.","una obligación."],0],["1086","¿Quién vigila el tráfico en las carreteras?",["La Guardia Civil.","La Policía Nacional.","El Ejército de Tierra."],0],["1087","¿Qué organismo se encarga de recaudar los impuestos?",["El Tribunal de Cuentas.","La Agencia Tributaria.","El Consejo Económico y Social."],1],["1088","¿Dónde se publican las leyes nacionales?",["En el boletín del Instituto Nacional de Estadística (INE).","En el Portal de la Administración Electrónica (PAe).","En el Boletín Oficial del Estado (BOE)."],2],["1089","¿Cómo se llaman los órganos de gobierno que solo existen en Canarias?",["Cabildos.","Consejos insulares.","Diputaciones."],0],["1090","¿Cuál de estos trámites administrativos puede realizarse en la sede electrónica?",["Tramitar el DNI.","Renovar el pasaporte.","Pagar los impuestos."],2],["1091","¿Cuál es el número de teléfono de información de la Administración General del Estado?",["010.","060.","091."],1],["1092","España está organizada en…",["cantones.","comunidades autónomas.","estados federales."],1],["1093","¿Cuántos partidos políticos hay en España?",["Ninguno.","Uno.","Muchos."],2],["1094","¿Dónde se vota para elegir al presidente del Gobierno?",["En el Palacio de la Moncloa.","En el Congreso de los Diputados.","En el Senado."],1],["1095","¿Quién tiene el mando supremo de las Fuerzas Armadas?",["El rey.","El presidente del Gobierno.","El ministro de Defensa."],0],["1096","¿Quién es el representante del Estado en una comunidad autónoma?",["El presidente de la comunidad autónoma.","El delegado del Gobierno.","El presidente de la Asamblea autonómica."],1],["1097","¿Cuántas provincias hay en España?",["45.","50.","55."],1],["1098","La enseñanza de las lenguas cooficiales es competencia…",["del Estado.","de la comunidad autónoma.","de la provincia."],1],["1099","El poder ejecutivo corresponde…",["al Gobierno del Estado.","al Congreso y al Senado.","a los jueces y magistrados."],0],["1100","¿Cuántas cámaras hay en el Parlamento español?",["Una.","Dos.","Tres."],1],["1101","El suministro de agua y el alumbrado de las ciudades es competencia…",["del ayuntamiento.","del Gobierno autonómico.","del Ministerio de Obras Públicas y Urbanismo."],0],["1102","En materias como nacionalidad, inmigración, emigración o extranjería solo tiene competencia…",["el Estado.","las comunidades autónomas.","los ayuntamientos."],0],["1103","¿Cuántas mujeres han sido presidentas de Gobierno en España?",["Ninguna.","Una.","Dos."],0],["1104","Las relaciones internacionales son competencia…",["del Estado.","de las comunidades autónomas.","de los ayuntamientos."],0],["1105","El ayuntamiento está formado por el alcalde y…",["los concejales.","los diputados.","los senadores."],0],["1106","¿Quiénes forman el gobierno de las comunidades autónomas?",["El presidente y los ministros.","El alcalde y los concejales.","El presidente y los consejeros."],2],["1107","¿Cuál es el órgano de gobierno en los municipios?",["El ayuntamiento.","La diputación.","El cabildo."],0],["1108","¿Cómo se llaman los órganos de gobierno de las provincias españolas?",["Cabildos.","Consejos insulares.","Diputaciones."],2],["1109","¿Cuál es el órgano superior del poder ejecutivo?",["El Gobierno.","Las Fuerzas Armadas.","Las Cortes Generales."],0],["1110","El idioma español también se llama…",["aragonés.","castellano.","leonés."],1],["1111","¿A quiénes se elige en las elecciones al Parlamento Europeo?",["A los ministros europeos.","A los consejeros delegados.","A los eurodiputados."],2],["1112","Los españoles pueden votar a partir de los…",["16 años.","18 años.","21 años."],1],["1113","Algunos ciudadanos extranjeros pueden votar en las elecciones…",["municipales.","autonómicas.","generales."],0],["1114","¿Quién revisa los ingresos y gastos del Estado?",["El Banco de España.","La Agencia Tributaria.","El Tribunal de Cuentas."],2],["1115","¿A quiénes se elige en las elecciones generales?",["A los senadores y diputados.","A los eurodiputados.","A los concejales."],0],["1116","¿Cuántos miembros tiene el Congreso de los Diputados?",["300.","350.","400."],1],["1117","Los municipios y provincias forman parte de la Administración…",["autonómica.","local.","central."],1],["1118","La comunidad autónoma más poblada de España es…",["Andalucía.","Cataluña.","Castilla y León."],0],["1119","¿Cómo se llama la organización que defiende los intereses de los trabajadores?",["Asociación.","Partido.","Sindicato."],2],["1120","¿Quién elige al presidente del Gobierno?",["El Congreso de los Diputados.","El rey.","El Tribunal Supremo."],0],["2001","En España, la Constitución obliga a todos los ciudadanos a practicar una religión.",["Verdadero.","Falso."],1],["2002","Los españoles que obtienen la nacionalidad por residencia deben esperar tres años para poder votar en las elecciones.",["Verdadero.","Falso."],1],["2003","En España, la Constitución prohíbe la tortura y la pena de muerte.",["Verdadero.","Falso."],0],["2004","El funcionamiento de los partidos políticos tiene que ser democrático.",["Verdadero.","Falso."],0],["2005","Se puede obligar a alguien a decir cuáles son sus ideas políticas o religiosas.",["Verdadero.","Falso."],1],["2006","Se puede limitar a una persona el derecho a entrar y salir libremente de España por motivos ideológicos.",["Verdadero.","Falso."],1],["2007","La educación primaria (de 6 a 12 años) es gratuita y obligatoria.",["Verdadero.","Falso."],0],["2008","La Constitución garantiza el derecho de los españoles a una vivienda digna.",["Verdadero.","Falso."],0],["2009","En España la policía puede entrar en cualquier casa sin resolución judicial en cualquier momento.",["Verdadero.","Falso."],1],["2010","Se garantiza el secreto de las comunicaciones de los españoles, salvo resolución judicial.",["Verdadero.","Falso."],0],["2011","La Constitución reconoce el derecho de los ciudadanos a asociarse libremente.",["Verdadero.","Falso."],0],["2012","Los profesores pueden enseñar con libertad, dentro de los límites de la Constitución.",["Verdadero.","Falso."],0],["2013","La Constitución reconoce únicamente los derechos fundamentales de los españoles.",["Verdadero.","Falso."],1],["2014","Los ciudadanos deben colaborar con los jueces si se lo piden.",["Verdadero.","Falso."],0],["2015","La ley limita el acceso de terceras personas a datos de carácter personal.",["Verdadero.","Falso."],0],["2016","La libertad de prensa está limitada por el respeto al honor de las personas.",["Verdadero.","Falso."],0],["2017","En España las causas de separación y divorcio están reguladas por la ley.",["Verdadero.","Falso"],0],["2018","La atención sanitaria gratuita es solo para personas mayores de 65 años.",["Verdadero.","Falso."],1],["2019","En España los hombres y las mujeres tienen los mismos derechos.",["Verdadero","Falso."],0],["2020","La enseñanza obligatoria consta de dos etapas: educación primaria y educación secundaria obligatoria.",["Verdadero","Falso"],0],["2021","En España hay una religión oficial.",["Verdadero.","Falso."],1],["2022","La atención sanitaria pública es gratuita.",["Verdadero.","Falso."],0],["2023","La enseñanza básica en España es solo para los extranjeros.",["Verdadero.","Falso."],1],["2024","En España está reconocido el derecho de asociación.",["Verdadero.","Falso."],0],["2025","¿Garantiza la ley el cumplimiento de los convenios colectivos?",["Verdadero.","Falso."],0],["2026","Los trabajadores tienen derecho a hacer huelga.",["Verdadero.","Falso."],0],["2027","La libertad ideológica está garantizada solo en parte del territorio nacional.",["Verdadero.","Falso."],1],["2028","Todos los ciudadanos tienen acceso al sistema de Seguridad Social público, excepto si están desempleados.",["Verdadero.","Falso."],1],["2029","Todos tienen derecho a disfrutar de un medio ambiente adecuado para el desarrollo de la persona, así como el deber de conservarlo.",["Verdadero.","Falso."],0],["2030","En España, los poderes públicos deben proteger la salud y promover el deporte.",["Verdadero.","Falso."],0],["2031","La enseñanza básica en España es obligatoria y gratuita.",["Verdadero.","Falso."],0],["2032","La ley prohíbe la discriminación por cualquier circunstancia personal o social.",["Verdadero.","Falso."],0],["2033","En España, los ciudadanos pueden desplazarse libremente por todo el territorio nacional.",["Verdadero.","Falso."],0],["2034","Los jueces administran la justicia en España según las indicaciones del Gobierno.",["Verdadero.","Falso."],1],["2035","Los españoles deben ayudar en los casos de catástrofe o calamidad pública.",["Verdadero.","Falso."],0],["2036","En España los ciudadanos pueden elegir en qué ciudad quieren vivir.",["Verdadero.","Falso."],0],["3001","¿Dónde están Cáceres y Badajoz?",["En el Principado de Asturias.","En Andalucía.","En Extremadura."],2],["3002","¿Cuál es la capital la Comunidad Valenciana?",["Alicante.","Castellón de la Plana.","Valencia."],2],["3003","¿Dónde están las islas Baleares?",["En el mar Cantábrico.","En el mar Mediterráneo.","En el océano Atlántico."],1],["3004","¿Cómo se llama la extensa llanura situada en el centro de la península ibérica?",["Marisma.","Cordillera.","Meseta."],2],["3005","El parque nacional de Ordesa está en...",["Aragón.","Navarra.","Castilla-La Mancha."],0],["3006","¿En qué comunidad autónoma están Guadalajara y Cuenca?",["En Castilla y León.","En Castilla-La Mancha.","En Cantabria."],1],["3007","¿Qué comunidad autónoma tiene como capital Santiago de Compostela?",["Galicia.","Asturias.","Cantabria."],0],["3008","¿Dónde está Almería?",["En Andalucía.","En Canarias.","En Aragón."],0],["3009","¿Cuál es la capital de la comunidad autónoma de Andalucía?",["Málaga.","Córdoba.","Sevilla."],2],["3010","¿Cuál de estos ríos desemboca en el mar Mediterráneo?",["El Tajo.","El Júcar.","El Duero."],1],["3011","¿Dónde está el monte Aneto?",["En los Pirineos.","En el Sistema Central.","En Sierra Nevada."],0],["3012","La ciudad de Vitoria-Gasteiz es la sede administrativa de…",["Navarra.","País Vasco.","La Rioja."],1],["3013","España se divide en…",["departamentos y regiones.","comunidades y ciudades autónomas.","regiones autónomas y distritos."],1],["3014","El parque nacional de Aigüestortes está en...",["Cataluña.","Aragón","Castilla y León."],0],["3015","En el norte de África están Ceuta y…",["Almería.","Melilla.","Cádiz."],1],["3016","¿En qué lugar de España hay un clima que se caracteriza por inviernos fríos y veranos muy calurosos?",["Canarias.","Comunidad Valenciana.","Madrid."],2],["3017","¿Cuál de estos ríos desemboca en el océano Atlántico?",["El Guadalquivir.","El Manzanares.","El Júcar."],0],["3018","¿Cuál de estas provincias forma parte de la Comunidad de Castilla y León?",["Burgos.","Huesca.","Guadalajara."],0],["3019","¿En qué comunidad autónoma está la ciudad de Huesca?",["Castilla-La Mancha.","Aragón.","Extremadura."],1],["3020","Canarias tiene un clima…",["mediterráneo.","oceánico.","subtropical."],2],["3021","El principal río que desemboca en el mar Mediterráneo es el…",["Ebro.","Duero.","Tajo."],0],["3022","España está entre los países de Europa más…",["lluviosos.","montañosos.","fríos."],1],["3023","¿En qué comunidad autónoma está el parque nacional de Monfragüe?",["En Extremadura.","En Aragón.","En Cantabria."],0],["3024","¿Cuál es la capital de la comunidad autónoma de Extremadura?",["Cáceres.","Badajoz.","Mérida."],2],["4001","Los personajes principales de la novela el Quijote son don Quijote y…",["Don Juan.","Sancho Panza.","Doña Inés."],1],["4002","¿Qué científica española es reconocida por sus investigaciones?",["Almudena Grandes.","Montserrat Caballé.","Margarita Salas."],2],["4003","¿Quién escribió La casa de Bernarda Alba?",["Federico García Lorca.","Miguel de Cervantes.","Antonio Machado."],0],["4004","¿Quién escribió Nada, una novela sobre la posguerra española?",["Carmen Laforet.","Ana María Matute.","María Dueñas."],0],["4005","¿Qué músico compuso El amor brujo?",["Manuel de Falla.","Isaac Albéniz.","Joaquín Rodrigo."],0],["4006","¿Qué es típico en la Noche de San Juan?",["Comer uvas.","Encender hogueras.","Regalar libros."],1],["4007","¿Cuál es el instrumento más característico de la música flamenca?",["La gaita.","La guitarra.","El piano."],1],["4008","Isabel Coixet es una…",["cantante pop.","bailarina clásica.","directora de cine."],2],["4009","Una de las cantantes españolas más famosas actualmente es...",["Rosalía.","Marisol.","Lola Flores."],0],["4010","¿En qué ciudad de España hay una mezquita que es Patrimonio de la Humanidad?",["Santiago de Compostela.","Madrid.","Córdoba."],2],["4011","¿En qué ciudad de España se encuentra La Alhambra, que es Patrimonio de la Humanidad?",["En Sevilla.","En Córdoba.","En Granada."],2],["4012","¿Cuál es el nombre de la directora española que ha destacado por su mirada crítica y por modernizar el cine nacional?",["Pilar Miró.","Sara Baras.","Penélope Cruz."],0],["4013","¿Qué novela de éxito ha escrito Irene Vallejo?",["El infinito en un junco.","El tiempo entre costuras.","El camino."],0],["4014","¿Cómo se llama la mayor institución pública dedicada a la investigación en España?",["Real Academia Española (RAE).","Consejo Superior de investigaciones Científicas (CSIC).","La sociedad General de Autores (SGAE)."],1],["4015","Paco de Lucía fue un famoso….",["científico.","guitarrista.","pintor."],1],["4016","¿Qué celebramos el 24 de diciembre?",["Carnaval.","Nochebuena.","San Juan."],1],["4017","¿Qué cante y baile típico está presente en casi toda España?",["La sardana.","La muñeira.","La jota."],2],["4018","¿Quién fue Clara Campoamor?",["Una defensora de los derechos de la mujer.","Una cantante lírica.","Una directora de cine."],0],["4019","¿Qué canciones típicas se cantan en Navidad?",["Flamenco.","Villancicos.","Jotas."],1],["4020","La Liga y la Copa del Rey son competiciones de…",["natación.","atletismo.","fútbol."],2],["4021","¿Quién ha recibido el premio Nobel de Literatura?",["María Zambrano.","Pablo Picasso.","Vicente Aleixandre."],2],["4022","¿Qué fiesta se celebra en Pamplona el 7 de julio?",["Los Sanfermines.","Las Fallas.","La Feria de Abril."],0],["4023","Teresa Perales y Daniel Molina son...",["campeones paraolímpicos.","músicos famosos.","artistas de cine."],0],["4024","¿Qué toman los españoles la noche del 31 de diciembre para celebrar el cambio de año?",["Lentejas.","Uvas.","Aceitunas."],1],["4025","¿Qué mujer es autora del cuadro La verbena?",["Maruja Mallo.","Carmen Maura.","Clara Lago."],0],["4026","¿En qué museo español puedes ver el cuadro Guernica de Picasso?",["Museo del Prado.","Museo Reina Sofía.","Museo Thyssen-Bornemisza."],1],["4027","¿Qué escritora española escribe en otra lengua oficial de España?",["Mercè Rodoreda.","Almudena Grandes.","Ana María Matute."],0],["4028","¿Qué tres culturas convivieron en la España medieval?",["La cristiana, la judía y la musulmana.","La fenicia, la judía y la musulmana.","La griega, la cristiana y la judía."],0],["4029","El 6 de diciembre se celebra en España…",["el Día de la Constitución.","la llegada de Colón a América.","el Día del Libro."],0],["4030","¿Qué ciudad fue un centro científico en Al-Ándalus, donde se estudiaba medicina y astronomía?",["Barcelona.","Madrid.","Córdoba."],2],["4031","¿En qué ciudad española está el Museo Guggenheim?",["Bilbao.","Madrid.","Valencia."],0],["4032","El Premio Cervantes se da a…",["actores.","escritores.","pintores."],1],["4033","¿Qué premio reconoce a los mejores actores y películas?",["Premio Goya.","Premio Nobel.","Premio Cervantes."],0],["4034","¿Qué premios promueven en España valores científicos, culturales y humanísticos?",["Los Premios Cervantes.","Los Premios Princesa de Asturias.","Los Premios Goya."],1],["4035","¿Cuál de estos deportes es muy popular en España?",["El fútbol.","El esquí","El golf."],0],["4036","¿Cuál de estos deportistas juega al tenis?",["Pau Gasol.","Carlos Sainz.","Carlos Alcaraz."],2],["5001","¿Qué documento deben solicitar los extranjeros para residir legalmente en España?",["El Documento Nacional de Identidad (DNI).","La Tarjeta de Identidad de Extranjero (TIE).","El certificado de empadronamiento."],1],["5002","¿Cuál es el documento que certifica el lugar de residencia del titular?",["El certificado de empadronamiento.","La partida de nacimiento.","El carné de conducir."],0],["5003","¿A qué sustituye el registro electrónico individual?",["Al DNI.","Al permiso de conducir.","Al libro de familia."],2],["5004","¿Cuál es la edad mínima para conducir un coche en España?",["16 años.","18 años.","20 años."],1],["5005","El carné de conducir se hace en…",["la Dirección General de Tráfico (DGT).","la Policía Nacional.","el Registro Civil."],0],["5006","Para sacar el carné de conducir hay que aprobar…",["un examen teórico.","un examen práctico.","un examen teórico y otro práctico."],2],["5007","¿Dónde se tramita el libro de familia?",["En el Registro Civil.","En la Seguridad Social.","En las comisarías de policía."],0],["5008","¿Cuál de estos canales de televisión es autonómico?",["Telecinco.","Nova.","Canal Sur."],2],["5009","Si se tiene un hijo menor de 12 años se puede solicitar...",["un permiso de lactancia.","una reducción de la jornada laboral.","un permiso por nacimiento."],1],["5010","¿Cuál es la tasa máxima de alcohol en sangre permitida a los conductores, en gramos por litro (g/l)?",["0,5.","0,7.","0,9."],0],["5011","¿Cuál es el tipo de residencia más habitual en España?",["Casa rural.","Piso en un edificio de viviendas.","Chalé independiente."],1],["5012","¿Qué comunidad autónoma es conocida por la calidad de su aceite de oliva?",["Cantabria.","Andalucía.","La Rioja."],1],["5013","¿Cómo se llama la revisión que deben pasar obligatoriamente los coches?",["IBI (Impuesto sobre Bienes Inmuebles).","ITV (Inspección Técnica de Vehículos).","ITE (Inspección Técnica de Edificios)."],1],["5014","El aperitivo que acompaña a la bebida en bares y restaurantes se llama...",["bocadillo.","tapa.","primer plato."],1],["5015","¿Dónde se tramita la tarjeta sanitaria?",["En la comisaría de policía.","En el centro de salud.","En el Ministerio de Sanidad."],1],["5016","¿Con cuántos hijos una familia es numerosa?",["Con 1 hijo.","Con 2 hijos.","Con 3 hijos."],2],["5017","En España está permitido el matrimonio…",["solo entre personas del mismo sexo.","entre personas del mismo y diferente sexo.","solo entre personas de diferente sexo."],1],["5018","Los propietarios de perros deben registrarlos en…",["el Ministerio de Justicia.","la comisaría de policía.","el ayuntamiento."],2],["5019","Los principales ingredientes de la tortilla española son huevos y…",["pimientos.","patatas.","tomates."],1],["5020","¿Cuál es uno de los platos más conocidos internacionalmente de la gastronomía española?",["Gazpacho.","Pizza.","Pasta."],0],["5021","¿Cuál de estos canales de televisión es público?",["Tele 5.","La 1.","Antena 3."],1],["5022","En una comunidad de vecinos, una de las normas es…",["abrir la puerta al cartero.","no molestar con ruido.","limpiar los espacios comunes."],1],["5023","¿Cuál de estos es el principal ingrediente de la paella valenciana?",["Arroz.","Chorizo.","Garbanzos."],0],["5024","La sidra es una bebida típica de…",["Asturias.","Valencia.","Canarias."],0],["5025","Los españoles tienen dos apellidos, el primero…",["es obligatorio el de la madre.","es obligatorio el del padre.","puede ser el de la madre o el del padre."],2],["5026","La Fiesta Nacional de España es el…",["6 de diciembre.","15 de agosto.","12 de octubre."],2],["5027","¿Qué días suelen cerrar la mayoría de las tiendas o el pequeño comercio?",["Los lunes.","Los domingos.","Los sábados por la tarde."],1],["5028","¿Dónde se hace el pasaporte?",["En el registro civil.","En una comisaría de policía.","En el ayuntamiento."],1],["5029","El Ministerio de Igualdad es el encargado de luchar contra la violencia de género y la…",["separación.","discriminación.","solidaridad."],1],["5030","¿Qué comunidad autónoma es conocida por la calidad de sus cavas?",["Galicia.","Cataluña.","Castilla-La Mancha."],1],["5031","¿Qué documento se necesita para recibir atención médica en la sanidad pública?",["El pasaporte.","La tarjeta sanitaria.","El certificado de nacimiento."],1],["5032","El horario de Canarias, con respecto a la Península, es de…",["dos horas menos.","una hora menos.","una hora más."],1],["5033","Para acceder a la Universidad se debe superar una prueba de evaluación llamada…",["Selectividad.","Examen preuniversitario.","Prueba de Acceso a la Universidad."],2],["5034","¿Cuál de estos productos necesita importar España de otros países?",["Petróleo.","Aceite de oliva.","Medicamentos."],0],["5035","¿Qué tipo de impuestos tienen que pagar los ciudadanos en España?",["Impuestos directos como el IRPF.","Impuestos indirectos como el IVA.","Impuestos directos e indirectos."],2],["5036","Los adultos sin bachillerato pueden estudiar en la universidad haciendo una prueba especial a partir de los…",["18 años.","23 años.","25 años."],2],["5037","¿Dónde puede encontrarse la siguiente norma «No pisar el césped, ni arrancar flores»?",["En zonas de recreo.","En los teatros.","En los estadios de fútbol."],0],["5038","El bachillerato en España…",["es obligatorio.","se compone de dos cursos académicos.","es la enseñanza a alumnos de 14 a 16 años."],1],["5039","El Impuesto sobre el Valor Añadido (IVA) forma parte de los…",["impuestos indirectos.","impuestos sobre la renta.","impuestos sobre sociedades."],0],["5040","¿Qué número reciben los trabajadores al comenzar su primer empleo?",["El de la Seguridad Social.","El del pasaporte.","El número de servicio."],0],["5041","Los colegios públicos…",["pueden decidir su número de plazas.","pueden contratar a los profesores que quieran.","son gratuitos."],2],["5042","¿Cuál de estos puertos es uno de los principales de España?",["Tenerife.","Alicante.","Algeciras."],2],["5043","Un colegio concertado es un colegio privado que…",["recibe dinero de la Administración.","financian los padres de los alumnos.","recibe dinero de los bancos."],0],["5044","España exporta productos principalmente a países…",["de Hispanoamérica.","de la Unión Europea.","del norte de África."],1],["5045","Las bibliotecas públicas son gratuitas para…",["todos.","los parados.","los niños."],0],["5046","¿Cuál de estos productos exporta España más que importa?",["Gas.","Ropa.","Calzado."],2],["5047","Una persona mayor de 18 años puede obtener el título de Graduado en Educación Secundaria Obligatoria en…",["un Centro de Educación de Personas Adultas.","un centro de enseñanza primaria.","una universidad."],0],["5048","La formación profesional…",["es para mayores de 25 años.","puede ser de grado medio o superior.","es obligatoria."],1],["5049","¿Adónde vamos para ver al médico de familia o al pediatra?",["Al hospital.","Al centro de salud.","A la farmacia."],1],["5050","¿Para cuántos años vale la tarjeta sanitaria europea?",["Para un año.","Para dos años.","Para 10 años."],1],["5051","¿A qué hora se cena normalmente en España?",["A las 18 h.","A las 23 h.","A las 21 o 22 h."],2],["5052","¿Cuál es el número de teléfono único para cualquier emergencia?",["060.","112.","911."],1],["5053","¿Cuál de estos periódicos se publica a nivel nacional?",["El Diario Vasco.","El País.","La Voz de Galicia."],1],["5054","¿Dónde se pueden enviar cartas y paquetes?",["En las librerías y papelerías.","En los mercados municipales.","En las oficinas de correos."],2],["5055","¿Cuándo se puede llamar al número de teléfono para atención a víctimas de violencia de género?",["Las 24 horas del día.","En horario de mañana.","De lunes a viernes."],0],["5056","La organización que trabaja para conseguir la integración de las personas con discapacidad visual es…",["la ONCE.","Unicef.","Cáritas."],0],["5057","El Camino de Santiago es…",["Patrimonio de la Humanidad.","una vía de ferrocarril.","una ruta para excursionistas."],0],["5058","¿Cuál es el canal de televisión estatal que transmite noticias de actualidad nacional e internacional continuamente?",["Teledeporte.","La 1.","Canal 24 horas."],2],["5059","El teléfono gratuito para las víctimas de violencia de género es el…",["091.","112.","016."],2],["5060","En España, la red de trenes puede ser de larga distancia, de media distancia y…",["de cercanías.","rural.","transnacional."],0],["5061","¿Qué está prohibido en la puerta de un colegio?",["Fumar un cigarrillo.","Conducir un coche.","Vender refrescos."],0],["5062","¿Qué título se obtiene al finalizar un ciclo de grado medio de formación profesional?",["Bachiller.","Técnico.","Graduado en ESO."],1],["5063","¿Qué título se obtiene tras realizar una tesis doctoral en España?",["Máster.","Graduado.","Doctor."],2],["5064","¿Dónde se compran las medicinas con receta?",["En el hospital","En el centro de salud.","En la farmacia."],2],["5065","¿Cuál de estas tres recomendaciones podemos encontrar en un parque?",["No pisar el césped.","Se recomienda pagar el billete con el dinero justo.","Respetar las normas sobre equipaje."],0],["5066","¿Cuál de las siguientes cosas es obligatoria para el propietario de un coche en España?",["El garaje","El seguro.","La alarma."],1],["5067","El aeropuerto Adolfo Suárez está en…",["Barcelona.","Madrid","Bilbao."],1],["5068","En un coche es obligatorio el uso del cinturón de seguridad...",["solo en el asiento del conductor.","en los asientos delanteros.","en todos los asientos."],2],["5069","¿Cuál es el límite de velocidad en autopista?",["90 km/h.","120 km/h.","150 km/h."],1],["5070","Ceder el asiento a las personas con movilidad reducida es una norma que encontramos indicada en…",["el transporte público.","las bibliotecas.","los museos."],0],["5071","¿Cuál es el medio de transporte público que tiene una luz verde encendida si está libre?",["El autobús.","El taxi.","El tranvía."],1],["5072","¿Qué debes hacer si tienes un perro?",["Pasearlo sin correa.","Ponerle un microchip y vacunarlo","No recoger sus excrementos."],1],["5073","Los españoles necesitan el pasaporte para viajar a…",["Italia.","China.","Alemania."],1],["5074","¿Cuál es la edad mínima para trabajar en España?",["16 años.","18 años.","21 años."],0],["5075","¿Cuál es el sector de mayor peso en la economía española?",["Agricultura.","Servicios.","Construcción."],1],["5076","España es innovadora en el sector de…",["la ingeniería aeroespacial.","las energías renovables.","la energía nuclear."],1],["5077","¿Cómo se llama la ley laboral más importante de España?",["La Constitución.","El Estatuto de los Trabajadores.","El Servicio Público de Empleo Estatal."],1],["5078","¿Cuál de estos establecimientos está abierto 24 horas si es necesario?",["Farmacia.","Pescadería.","Librería."],0],["5079","La educación infantil en España…",["es obligatoria.","tiene dos ciclos.","empieza a los 4 años."],1],["5080","¿Cuándo empieza el calendario escolar?",["En agosto.","En septiembre.","En octubre."],1],["5081","Las Escuelas Oficiales de Idiomas…",["son centros de enseñanza privada.","son para mayores de 16 años.","dependen del Instituto Cervantes."],1],["5082","¿Cuál es el documento que recoge los años de cotización a la Seguridad Social?",["Informe de vida laboral.","Recibo de finiquito.","Certificado de profesionalidad."],0],["5083","Los convenios colectivos de una empresa son los que se firman con los representantes de los trabajadores sobre…",["las condiciones laborales.","el futuro de la empresa.","la relación con los clientes."],0],["5084","¿En cuál de estos sectores destaca España?",["En el turismo.","En la industria automovilística.","En tecnología digital."],0]]</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Banco de preguntas (Manual CCSE 2027, Instituto Cervantes) ---------- */
+  var BANK = JSON.parse(document.getElementById('banco').textContent);
+  var TEMAS = {
+    1: { n: 'Gobierno, legislación y participación', short: 'Gobierno', ex: 10 },
+    2: { n: 'Derechos y deberes fundamentales', short: 'Derechos', ex: 3 },
+    3: { n: 'Territorio y geografía', short: 'Geografía', ex: 2 },
+    4: { n: 'Cultura e historia', short: 'Cultura', ex: 3 },
+    5: { n: 'Sociedad española', short: 'Sociedad', ex: 7 }
+  };
+  var Q = {}, IDS = [], BY_T = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+  BANK.forEach(function (b) {
+    var t = +b[0].charAt(0);
+    Q[b[0]] = { id: b[0], q: b[1], o: b[2], a: b[3], t: t };
+    IDS.push(b[0]); BY_T[t].push(b[0]);
+  });
+
+  var DAY = 86400000, LS = 'ccse2027-progreso';
+  var IVL = [0, 1, 3, 7, 14, 30];          // días hasta el próximo repaso según el nivel
+  var $view = document.getElementById('view');
+  var $sync = document.getElementById('sync');
+
+  /* ---------- Utilidades ---------- */
+  function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / DAY); }
+  function dayOf(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY) : 0; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function norm(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function plural(n, uno, varios) { return n === 1 ? uno : varios; }
+  function h(tag, props) {
+    var el = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (v == null || v === false) return;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else if (k === 'style') el.style.cssText = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  function add(el, kid) {
+    if (kid == null || kid === false) return;
+    if (Array.isArray(kid)) { kid.forEach(function (k) { add(el, k); }); return; }
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  function mount() { var kids = []; for (var i = 0; i < arguments.length; i++) add({ append: function (n) { kids.push(n); } }, arguments[i]); $view.replaceChildren.apply($view, kids); window.scrollTo(0, 0); }
+  function fmt(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); var m = Math.floor(s / 60); s = s % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+
+  /* ---------- Estado y guardado ---------- */
+  function fresh() { return { v: 1, r: 0, cards: {}, daily: { day: 0, n: 0 }, settings: { n: 30, exam: '', t: 0 }, sims: [] }; }
+  function clean(x) {
+    var f = fresh();
+    if (!x || typeof x !== 'object') return f;
+    var st = x.settings && typeof x.settings === 'object' ? x.settings : {};
+    return {
+      v: 1, r: +x.r || 0,
+      cards: x.cards && typeof x.cards === 'object' ? x.cards : {},
+      daily: x.daily && typeof x.daily === 'object' ? { day: +x.daily.day || 0, n: +x.daily.n || 0 } : f.daily,
+      settings: { n: [10, 20, 30, 50].indexOf(+st.n) >= 0 ? +st.n : 30, exam: typeof st.exam === 'string' ? st.exam : '', t: +st.t || 0 },
+      sims: Array.isArray(x.sims) ? x.sims.filter(function (s) { return s && typeof s.t === 'number' && typeof s.s === 'number'; }) : []
+    };
+  }
+  // Limpia y ordena el progreso guardado.
+  function merge(a, b) {
+    var r = Math.max(a.r, b.r), cards = {};
+    IDS.forEach(function (id) {
+      var x = a.cards[id], y = b.cards[id], c = x && y ? ((+y.t || 0) > (+x.t || 0) ? y : x) : (x || y);
+      if (c && (+c.t || 0) >= r) cards[id] = { l: +c.l || 0, d: +c.d || 0, s: +c.s || 0, w: +c.w || 0, t: +c.t || 0, f: c.f == null ? -1 : +c.f };
+    });
+    var daily = a.daily.day === b.daily.day ? { day: a.daily.day, n: Math.max(a.daily.n, b.daily.n) } : (a.daily.day > b.daily.day ? a.daily : b.daily);
+    var settings = b.settings.t > a.settings.t ? b.settings : a.settings;
+    var seen = {}, sims = [];
+    a.sims.concat(b.sims).forEach(function (s) { if (s.t >= r && !seen[s.t]) { seen[s.t] = 1; sims.push(s); } });
+    sims.sort(function (p, q) { return p.t - q.t; });
+    return { v: 1, r: r, cards: cards, daily: { day: daily.day, n: daily.n }, settings: { n: settings.n, exam: settings.exam, t: settings.t }, sims: sims.slice(-50) };
+  }
+  function loadLocal() { try { var raw = localStorage.getItem(LS); return raw ? clean(JSON.parse(raw)) : null; } catch (e) { return null; } }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(S)); return true; } catch (e) { return false; } }
+
+  var S = merge(loadLocal() || fresh(), fresh());
+
+  function setSync(ok) { $sync.textContent = ok ? 'Progreso guardado aquí' : 'Aquí no se puede guardar'; $sync.setAttribute('data-k', ok ? 'ok' : 'offline'); }
+  function save() { setSync(saveLocal()); }
+
+  /* ---------- Repetición espaciada ---------- */
+  function interval(l) {
+    var i = IVL[l] || 1, ex = dayOf(S.settings.exam), left = ex - today();
+    if (ex && left > 1) i = Math.min(i, Math.max(1, left - 1));   // que todo se repase antes del examen
+    return i;
+  }
+  function answer(id, ok, mode) {
+    var t = today(), prev = S.cards[id], wasNew = !prev;
+    var c = prev ? { l: prev.l, d: prev.d, s: prev.s, w: prev.w, t: prev.t, f: prev.f } : { l: 0, d: 0, s: 0, w: 0, t: 0, f: -1 };
+    c.s++; c.t = Date.now();
+    if (!ok) { c.w++; c.l = 1; c.d = t; c.f = t; }                 // fallo: vuelve al principio
+    else if (wasNew) { c.l = 2; c.d = t + interval(2); }            // nueva y acertada: en 3 días
+    else if (c.f === t) { c.l = 1; c.d = t + 1; }                    // fallada hoy y corregida: mañana
+    else if (c.d <= t) { c.l = Math.min(5, c.l + 1); c.d = t + interval(c.l); } // le tocaba y la aciertas: sube
+    S.cards[id] = c;
+    if (wasNew && mode === 'hoy') { if (S.daily.day !== t) S.daily = { day: t, n: 0 }; S.daily.n++; }
+    save();
+    return c;
+  }
+  function dueIds() { var t = today(); return IDS.filter(function (id) { var c = S.cards[id]; return c && c.d <= t; }); }
+  function unseenIds() { return IDS.filter(function (id) { return !S.cards[id]; }); }
+  function newLeft() { var t = today(), done = S.daily.day === t ? S.daily.n : 0; return Math.min(unseenIds().length, Math.max(0, S.settings.n - done)); }
+  function weakIds() { return IDS.filter(function (id) { var c = S.cards[id]; return c && c.w > 0 && c.l <= 2; }); }
+  function stats(ids) { var r = { nw: 0, learn: 0, master: 0, total: ids.length }; ids.forEach(function (id) { var c = S.cards[id]; if (!c) r.nw++; else if (c.l >= 4) r.master++; else r.learn++; }); return r; }
+  function optOrder(id) { var n = Q[id].o.length, base = []; for (var i = 0; i < n; i++) base.push(i); return n === 2 ? base : shuffle(base); }
+  function nextText(c) {
+    var dd = c.d - today();
+    if (dd <= 0) return 'otra vez hoy';
+    if (dd === 1) return 'vuelve mañana';
+    return (c.l >= 4 ? 'dominada · ' : '') + 'vuelve en ' + dd + ' días';
+  }
+
+  /* ---------- Inicio ---------- */
+  var VIEW = 'home', R = null, M = null, autoTimer = 0, simTimer = 0;
+
+  function bar(st, label) {
+    var w = function (n) { return (100 * n / st.total).toFixed(2) + '%'; };
+    return h('div', { class: 'bar', role: 'img', 'aria-label': label || (st.master + ' dominadas, ' + st.learn + ' aprendiendo, ' + st.nw + ' sin ver') },
+      h('span', { class: 'seg m', style: 'width:' + w(st.master) }),
+      h('span', { class: 'seg l', style: 'width:' + w(st.learn) }),
+      h('span', { class: 'seg n', style: 'width:' + w(st.nw) }));
+  }
+  function examChip() {
+    var ex = dayOf(S.settings.exam); if (!ex) return null;
+    var left = ex - today();
+    if (left < 0) return null;
+    return h('span', { class: 'chip' }, left === 0 ? 'El examen es hoy' : left === 1 ? 'Examen mañana' : 'Examen en ' + left + ' días');
+  }
+  function twoStep(label, confirmLabel, cls, action) {
+    var armed = false, tm = 0;
+    var b = h('button', { class: 'btn ' + (cls || ''), type: 'button' }, label);
+    b.addEventListener('click', function () {
+      if (armed) { clearTimeout(tm); action(); return; }
+      armed = true; b.textContent = confirmLabel;
+      tm = setTimeout(function () { armed = false; b.textContent = label; }, 4000);
+    });
+    return b;
+  }
+
+  function avisoInstalar() {
+    var instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    var oculto = false; try { oculto = !!localStorage.getItem('ccse-aviso'); } catch (e) {}
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), android = /Android/.test(navigator.userAgent);
+    if (instalada || oculto || (!ios && !android)) return null;
+    return h('div', { class: 'aviso' },
+      h('strong', null, 'Antes de empezar, ponla como una app en tu móvil'),
+      h('span', null, ios ? 'En Safari: botón Compartir (el cuadrado con la flecha) → «Añadir a pantalla de inicio». Después entra siempre desde ese icono.'
+        : 'En Chrome: los tres puntos ⋮ → «Añadir a pantalla de inicio» o «Instalar». Después entra siempre desde ese icono.'),
+      h('button', { class: 'btn', type: 'button', onclick: function () { try { localStorage.setItem('ccse-aviso', '1'); } catch (e) {} renderHome(); } }, 'Entendido'));
+  }
+
+  function renderHome() {
+    VIEW = 'home'; R = null; M = null; clearInterval(simTimer); clearTimeout(autoTimer);
+    var t = today(), due = dueIds(), nl = newLeft(), total = due.length + nl, st = stats(IDS);
+    var unseen = unseenIds().length, mins = Math.max(1, Math.round(total * 8 / 60));
+    var hero;
+    if (total) {
+      hero = h('section', { class: 'panel' },
+        h('div', { class: 'eyebrow' }, h('span', null, 'Sesión de hoy'), examChip()),
+        h('div', { class: 'big' }, h('span', { class: 'num' }, total), h('span', { class: 'unit' }, plural(total, 'pregunta', 'preguntas'))),
+        h('p', { class: 'sub' }, due.length + ' de repaso · ' + nl + ' ' + plural(nl, 'nueva', 'nuevas') + ' · unos ' + mins + ' min'),
+        h('button', { class: 'btn primary', id: 'empezar', type: 'button', onclick: startToday }, 'Empezar'));
+    } else {
+      var tom = IDS.filter(function (id) { var c = S.cards[id]; return c && c.d === t + 1; }).length;
+      var tomNew = Math.min(S.settings.n, unseen);
+      var msg = unseen === 0 && tom === 0 ? 'Ya has visto las 300. Haz un simulacro para comprobar cómo vas.'
+        : 'Mañana: ' + tom + ' de repaso' + (tomNew ? ' y ' + tomNew + ' nuevas.' : '.');
+      hero = h('section', { class: 'panel' },
+        h('div', { class: 'eyebrow' }, h('span', null, 'Sesión de hoy'), examChip()),
+        h('div', { class: 'big' }, h('span', { class: 'num hecho' }, '✓'), h('span', { class: 'unit' }, 'Hoy ya está hecho')),
+        h('p', { class: 'sub' }, msg),
+        h('div', { class: 'row' },
+          unseen ? h('button', { class: 'btn', type: 'button', onclick: function () { startSession(shuffle(unseenIds()).slice(0, 10), 'hoy', '10 nuevas más'); } }, '10 nuevas más') : null,
+          h('button', { class: 'btn', type: 'button', onclick: function () { startSession(shuffle(IDS.filter(function (id) { return S.cards[id]; })).slice(0, 20), 'practica', 'Repaso libre'); } }, 'Repaso libre (20)')));
+    }
+
+    var pct = Math.round(100 * st.master / st.total);
+    var temas = h('div', { class: 'temas' }, [1, 2, 3, 4, 5].map(function (tn) {
+      var s = stats(BY_T[tn]);
+      return h('button', { class: 'tema', type: 'button', title: 'Practicar este tema', onclick: function () { startTema(tn); } },
+        h('span', { class: 'tn' }, tn),
+        h('span', { class: 'tt' }, TEMAS[tn].n, h('small', null, s.total + ' preguntas · ' + TEMAS[tn].ex + ' en el examen')),
+        bar(s),
+        h('span', { class: 'tp' }, Math.round(100 * s.master / s.total) + '%'),
+        h('span', { class: 'chev', 'aria-hidden': 'true' }, '›'));
+    }));
+    var prog = h('section', { class: 'panel' },
+      h('div', { class: 'prog-head' }, h('b', null, 'Las 300 preguntas'), h('span', null, pct + '% dominadas')),
+      bar(st),
+      h('div', { class: 'legend' },
+        h('span', null, h('i', { style: 'background:var(--master)' }), 'Dominadas ', h('b', null, st.master)),
+        h('span', null, h('i', { style: 'background:var(--learn)' }), 'Aprendiendo ', h('b', null, st.learn)),
+        h('span', null, h('i', { style: 'background:var(--new)' }), 'Sin ver ', h('b', null, st.nw))),
+      temas);
+
+    var last = S.sims.slice(-5), weak = weakIds().length;
+    var simSub = last.length
+      ? h('span', { class: 'sims' }, last.map(function (s) { return h('span', { class: s.s >= 15 ? 'apto' : 'noapto' }, s.s); }))
+      : h('small', null, '25 preguntas · 45 min');
+    var acciones = h('section', { class: 'acciones' },
+      h('button', { class: 'btn accion', type: 'button', onclick: startSim }, 'Simulacro', simSub),
+      h('button', { class: 'btn accion', type: 'button', disabled: weak === 0, onclick: function () { startSession(shuffle(weakIds()), 'practica', 'Mis fallos'); } },
+        'Mis fallos', h('small', null, weak ? weak + ' por afianzar' : 'Ninguno pendiente')),
+      h('button', { class: 'btn accion', type: 'button', onclick: renderList }, 'Ver las 300', h('small', null, 'con respuesta')));
+
+    var sel = h('select', { id: 'nuevas' }, [10, 20, 30, 50].map(function (n) { return h('option', { value: n, selected: n === S.settings.n }, n + ' al día'); }));
+    sel.addEventListener('change', function () { S.settings = { n: +sel.value, exam: S.settings.exam, t: Date.now() }; save(); renderHome(); });
+    var fecha = h('input', { id: 'examen', type: 'date', value: S.settings.exam || null });
+    fecha.addEventListener('change', function () { S.settings = { n: S.settings.n, exam: fecha.value || '', t: Date.now() }; save(); renderHome(); });
+    var ajustes = h('section', { class: 'ajustes' },
+      h('label', { class: 'campo', for: 'nuevas' }, 'Preguntas nuevas', sel),
+      h('label', { class: 'campo', for: 'examen' }, 'Fecha del examen', fecha));
+
+    var como = h('details', { class: 'como' },
+      h('summary', null, 'Cómo funciona'),
+      h('ol', null,
+        h('li', null, 'Cada día, haz la sesión de hoy: los repasos que tocan y unas cuantas preguntas nuevas.'),
+        h('li', null, 'Si aciertas, la pregunta vuelve cada vez más tarde: 3 días, 1 semana, 2 semanas, 1 mes. Si fallas, te la repite en un momento y otra vez mañana.'),
+        h('li', null, 'Cuando la aciertas en días distintos varias veces seguidas, queda dominada y casi no vuelve.'),
+        h('li', null, 'Con la fecha del examen puesta, todo se repasa como tarde el día antes.'),
+        h('li', null, 'El examen: 25 de estas 300, en 45 minutos; apruebas con 15. Las opciones salen en otro orden cada vez para que aprendas la respuesta, no la letra.'),
+        h('li', null, 'Las preguntas son las del Manual CCSE 2027 del Instituto Cervantes. Tu progreso se guarda solo en este aparato.')),
+      twoStep('Borrar mi progreso', 'Pulsa otra vez para borrarlo todo', 'peligro', function () {
+        var keep = S.settings; S = fresh(); S.r = Date.now(); S.settings = keep; save(); renderHome();
+      }));
+
+    mount(avisoInstalar(), hero, prog, acciones, ajustes, como);
+  }
+
+  /* ---------- Sesión de preguntas ---------- */
+  function startToday() {
+    var nw = shuffle(unseenIds()).slice(0, newLeft());
+    var ids = shuffle(dueIds().concat(nw));
+    if (ids.length) startSession(ids, 'hoy', 'Sesión de hoy');
+  }
+  function startTema(tn) {
+    var weakFirst = [], rest = [];
+    BY_T[tn].forEach(function (id) { var c = S.cards[id]; (!c || c.l <= 2 ? weakFirst : rest).push(id); });
+    startSession(shuffle(weakFirst).concat(shuffle(rest)), 'practica', 'Tema ' + tn + ' · ' + TEMAS[tn].short);
+  }
+  function startSession(ids, mode, title) {
+    if (!ids.length) return;
+    R = { mode: mode, title: title, queue: ids.slice(), seen: 0, ok: 0, failed: {}, cur: null, order: null, answered: false };
+    VIEW = 'quiz'; next();
+  }
+  function next() {
+    clearTimeout(autoTimer);
+    if (!R) return;
+    if (!R.queue.length) { renderSummary(); return; }
+    R.cur = R.queue.shift(); R.order = optOrder(R.cur); R.answered = false;
+    renderQuiz();
+  }
+  function tagFor(id) {
+    var c = S.cards[id];
+    if (!c) return h('span', { class: 'tag nueva' }, 'Nueva');
+    if (c.f === today()) return h('span', { class: 'tag' }, 'Fallada hoy');
+    if (c.w > 0 && c.l <= 2) return h('span', { class: 'tag' }, 'Fallada antes');
+    return h('span', { class: 'tag' }, 'Repaso');
+  }
+  function renderQuiz() {
+    var q = Q[R.cur], left = R.queue.length + 1, pct = Math.round(100 * R.seen / (R.seen + left));
+    mount(
+      h('div', { class: 'qtop' },
+        h('button', { class: 'btn ghost', type: 'button', onclick: renderHome }, '✕ Salir'),
+        h('span', { class: 'qtitle' }, R.title),
+        h('span', { class: 'qcount' }, 'Quedan ' + left)),
+      h('div', { class: 'thin' }, h('span', { style: 'width:' + pct + '%' })),
+      h('article', { class: 'qcard' },
+        h('div', { class: 'qmeta' }, h('span', { class: 'code' }, q.id), '· Tema ' + q.t + ' · ' + TEMAS[q.t].short, tagFor(q.id)),
+        h('h2', { class: 'qtext', id: 'qtext' }, q.q),
+        h('div', { class: 'opts', role: 'group', 'aria-labelledby': 'qtext' }, R.order.map(function (oi, i) {
+          return h('button', { class: 'opt', type: 'button', onclick: function () { choose(i); } },
+            h('span', { class: 'letter', 'aria-hidden': 'true' }, 'abc'.charAt(i)), h('span', { class: 'otext' }, q.o[oi]));
+        })),
+        h('div', { class: 'fb', id: 'fb', 'aria-live': 'polite' })),
+      h('p', { class: 'keys' }, 'Teclado: 1, 2, 3 para responder · Intro para seguir'));
+  }
+  function choose(i) {
+    if (!R || R.answered) return;
+    R.answered = true;
+    var q = Q[R.cur], ok = R.order[i] === q.a, c = answer(R.cur, ok, R.mode);
+    R.seen++;
+    if (ok) R.ok++;
+    else {
+      R.failed[R.cur] = 1;
+      var pos = Math.min(R.queue.length, 3 + Math.floor(Math.random() * 3));
+      R.queue.splice(pos, 0, R.cur);
+    }
+    var btns = $view.querySelectorAll('.opt');
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].disabled = true;
+      btns[k].classList.add(R.order[k] === q.a ? 'ok' : (k === i ? 'bad' : 'dim'));
+    }
+    var fb = document.getElementById('fb');
+    if (ok) {
+      fb.replaceChildren(h('div', { class: 'ok' }, '✓ Correcta · ' + nextText(c)));
+      autoTimer = setTimeout(next, 850);
+    } else {
+      var btnSig = h('button', { class: 'btn primary', type: 'button', onclick: next }, 'Siguiente');
+      fb.replaceChildren(
+        h('div', { class: 'bad' }, '✕ Incorrecta'),
+        h('div', null, 'La correcta es: ', h('strong', null, q.o[q.a])),
+        h('div', { class: 'nota' }, 'Te la vuelvo a preguntar dentro de un momento.'),
+        btnSig);
+      btnSig.focus({ preventScroll: true });
+    }
+  }
+  function renderSummary() {
+    var failed = Object.keys(R.failed).length, t = today();
+    var tom = IDS.filter(function (id) { var c = S.cards[id]; return c && c.d === t + 1; }).length;
+    VIEW = 'resumen';
+    mount(h('section', { class: 'panel' },
+      h('div', { class: 'eyebrow' }, h('span', null, R.title + ' · terminada')),
+      h('div', { class: 'big' }, h('span', { class: 'num' }, R.ok), h('span', { class: 'unit' }, 'aciertos de ' + R.seen + ' ' + plural(R.seen, 'respuesta', 'respuestas'))),
+      h('p', { class: 'sub' }, (failed ? failed + ' ' + plural(failed, 'pregunta fallada: ya la has corregido', 'preguntas falladas: ya las has corregido') + ' y vuelven mañana. ' : 'Sin fallos. ') + 'Mañana tocan ' + tom + ' de repaso.'),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', type: 'button', onclick: renderHome }, 'Volver al inicio'),
+        h('button', { class: 'btn', type: 'button', onclick: startSim }, 'Hacer un simulacro'))));
+    R = null;
+  }
+
+  /* ---------- Simulacro de examen ---------- */
+  function startSim() {
+    var ids = [];
+    [1, 2, 3, 4, 5].forEach(function (tn) { ids = ids.concat(shuffle(BY_T[tn]).slice(0, TEMAS[tn].ex)); });
+    M = { ids: ids, orders: ids.map(optOrder), picks: ids.map(function () { return -1; }), i: 0, start: Date.now(), end: Date.now() + 45 * 60000, ask: false };
+    VIEW = 'sim'; R = null; clearTimeout(autoTimer);
+    clearInterval(simTimer); simTimer = setInterval(tickSim, 1000);
+    renderSim();
+  }
+  function tickSim() {
+    if (!M) { clearInterval(simTimer); return; }
+    var ms = M.end - Date.now();
+    if (ms <= 0) { submitSim(); return; }
+    var el = document.getElementById('reloj');
+    if (el) { el.textContent = fmt(ms); el.classList.toggle('low', ms < 5 * 60000); }
+  }
+  function renderSim() {
+    var id = M.ids[M.i], q = Q[id], answered = M.picks.filter(function (p) { return p >= 0; }).length, ms = M.end - Date.now();
+    var lastQ = M.i === M.ids.length - 1;
+    var faltan = M.ids.length - answered;
+    mount(
+      h('div', { class: 'qtop' },
+        twoStep('✕ Salir', '¿Salir sin entregar?', 'ghost', renderHome),
+        h('span', { class: 'qtitle' }, 'Simulacro · ' + answered + '/25'),
+        h('span', { class: 'reloj' + (ms < 5 * 60000 ? ' low' : ''), id: 'reloj', 'aria-label': 'Tiempo restante' }, fmt(ms))),
+      h('div', { class: 'grid25', role: 'group', 'aria-label': 'Ir a la pregunta' }, M.ids.map(function (x, k) {
+        return h('button', { class: 'cell' + (M.picks[k] >= 0 ? ' done' : '') + (k === M.i ? ' cur' : ''), type: 'button', 'aria-label': 'Pregunta ' + (k + 1), onclick: function () { M.i = k; M.ask = false; renderSim(); } }, k + 1);
+      })),
+      h('article', { class: 'qcard' },
+        h('div', { class: 'qmeta' }, 'Pregunta ' + (M.i + 1) + ' de 25 · Tema ' + q.t + ' · ' + TEMAS[q.t].short),
+        h('h2', { class: 'qtext', id: 'qtext' }, q.q),
+        h('div', { class: 'opts', role: 'group', 'aria-labelledby': 'qtext' }, M.orders[M.i].map(function (oi, i) {
+          return h('button', { class: 'opt' + (M.picks[M.i] === i ? ' sel' : ''), type: 'button', 'aria-pressed': M.picks[M.i] === i ? 'true' : 'false', onclick: function () { pickSim(i); } },
+            h('span', { class: 'letter', 'aria-hidden': 'true' }, 'abc'.charAt(i)), h('span', { class: 'otext' }, q.o[oi]));
+        }))),
+      M.ask ? h('div', { class: 'aviso' },
+        h('span', null, 'Te ' + plural(faltan, 'falta 1 pregunta', 'faltan ' + faltan + ' preguntas') + ' sin responder. Cuentan como fallo.'),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn', type: 'button', onclick: function () { M.ask = false; var k = M.picks.indexOf(-1); if (k >= 0) M.i = k; renderSim(); } }, 'Seguir respondiendo'),
+          h('button', { class: 'btn primary', type: 'button', onclick: submitSim }, 'Entregar igualmente'))) : null,
+      h('div', { class: 'nav' },
+        h('button', { class: 'btn', type: 'button', disabled: M.i === 0, onclick: function () { M.i--; renderSim(); } }, '‹ Anterior'),
+        lastQ || answered === M.ids.length
+          ? h('button', { class: 'btn primary', type: 'button', style: 'width:auto', onclick: trySubmit }, 'Entregar')
+          : h('button', { class: 'btn', type: 'button', onclick: function () { M.i++; renderSim(); } }, 'Siguiente ›')),
+      h('p', { class: 'keys' }, 'Teclado: 1, 2, 3 para responder · flechas para moverte'));
+  }
+  function pickSim(i) {
+    M.picks[M.i] = i; M.ask = false;
+    var at = M.i;
+    renderSim();
+    if (M.i < M.ids.length - 1) setTimeout(function () { if (VIEW === 'sim' && M && M.i === at) { M.i++; renderSim(); } }, 260);
+  }
+  function trySubmit() { if (M.picks.indexOf(-1) >= 0) { M.ask = true; renderSim(); } else submitSim(); }
+  function submitSim() {
+    clearInterval(simTimer);
+    if (!M) return;
+    var used = Math.min(Date.now(), M.end) - M.start, score = 0, b = [0, 0, 0, 0, 0];
+    var res = M.ids.map(function (id, k) {
+      var p = M.picks[k], ok = p >= 0 && M.orders[k][p] === Q[id].a;
+      answer(id, ok, 'sim');
+      if (ok) { score++; b[Q[id].t - 1]++; }
+      return { id: id, ok: ok, pick: p >= 0 ? M.orders[k][p] : -1 };
+    });
+    S.sims.push({ t: Date.now(), s: score, b: b });
+    S.sims = S.sims.slice(-50);
+    save();
+    M = null;
+    renderSimResult(res, score, b, used);
+  }
+  function renderSimResult(res, score, b, used) {
+    VIEW = 'resultado';
+    var wrong = res.filter(function (r) { return !r.ok; });
+    var apto = score >= 15;
+    mount(
+      h('section', { class: 'panel' },
+        h('div', { class: 'eyebrow' }, h('span', null, 'Resultado del simulacro'), h('span', { class: 'veredicto ' + (apto ? 'apto' : 'noapto') }, apto ? 'APTO' : 'NO APTO')),
+        h('div', { class: 'big' }, h('span', { class: 'num' }, score), h('span', { class: 'unit' }, 'de 25 aciertos')),
+        h('p', { class: 'sub', style: 'margin-bottom:0' }, 'Se aprueba con 15. Tiempo usado: ' + fmt(used) + ' de 45:00.' + (apto && score < 20 ? ' Apruebas, pero con poco margen: sigue con las sesiones diarias.' : '')),
+        h('div', { class: 'portema' }, [1, 2, 3, 4, 5].map(function (tn) {
+          return h('div', null, h('b', null, b[tn - 1] + '/' + TEMAS[tn].ex), TEMAS[tn].short);
+        }))),
+      wrong.length ? h('section', { class: 'panel' },
+        h('div', { class: 'prog-head' }, h('b', null, 'Tus fallos'), h('span', null, 'ya están en «Mis fallos» para repasarlos')),
+        wrong.map(function (r) {
+          var q = Q[r.id];
+          return h('div', { class: 'fallo' },
+            h('div', null, h('span', { class: 'code' }, q.id), ' ', q.q),
+            r.pick >= 0 ? h('div', { class: 'tu' }, q.o[r.pick]) : h('div', { class: 'nota' }, 'Sin responder'),
+            h('div', { class: 'bien' }, '✓ ' + q.o[q.a]));
+        })) : null,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', type: 'button', onclick: renderHome }, 'Volver al inicio'),
+        wrong.length ? h('button', { class: 'btn', type: 'button', onclick: function () { startSession(shuffle(wrong.map(function (r) { return r.id; })), 'practica', 'Fallos del simulacro'); } }, 'Repasar estos fallos') : null,
+        h('button', { class: 'btn', type: 'button', onclick: startSim }, 'Otro simulacro')));
+  }
+
+  /* ---------- Lista de las 300 ---------- */
+  function renderList() {
+    VIEW = 'lista';
+    var filt = 0;
+    var inp = h('input', { type: 'search', id: 'buscar', placeholder: 'Buscar palabra o número…', 'aria-label': 'Buscar en las preguntas', autocomplete: 'off' });
+    var cuenta = h('span', { class: 'cuenta' });
+    var box = h('div', { class: 'lista' });
+    var chips = h('div', { class: 'filtros' }, [0, 1, 2, 3, 4, 5].map(function (tn) {
+      return h('button', { class: 'fchip', type: 'button', 'aria-pressed': tn === 0 ? 'true' : 'false', onclick: function (e) {
+        filt = tn;
+        chips.querySelectorAll('.fchip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+        e.currentTarget.setAttribute('aria-pressed', 'true');
+        fill();
+      } }, tn === 0 ? 'Todas' : tn + ' · ' + TEMAS[tn].short);
+    }));
+    function fill() {
+      var qv = norm(inp.value.trim());
+      var items = IDS.filter(function (id) {
+        var q = Q[id];
+        return (!filt || q.t === filt) && (!qv || norm(id + ' ' + q.q + ' ' + q.o.join(' ')).indexOf(qv) >= 0);
+      });
+      cuenta.textContent = items.length + ' ' + plural(items.length, 'pregunta', 'preguntas') + ' · verde = dominada, amarillo = aprendiendo, gris = sin ver';
+      box.replaceChildren.apply(box, items.map(function (id) {
+        var q = Q[id], c = S.cards[id], st = !c ? 'n' : (c.l >= 4 ? 'm' : 'l');
+        return h('div', { class: 'item' }, h('span', { class: 'dot ' + st, 'aria-hidden': 'true' }),
+          h('div', { class: 'itxt' }, h('div', { class: 'iq' }, h('span', { class: 'code' }, id), ' ', q.q), h('div', { class: 'ia' }, '→ ' + q.o[q.a])));
+      }));
+    }
+    inp.addEventListener('input', fill);
+    mount(
+      h('div', { class: 'qtop' }, h('button', { class: 'btn ghost', type: 'button', onclick: renderHome }, '‹ Volver'), h('span', { class: 'qtitle' }, 'Las 300 preguntas con su respuesta'), h('span')),
+      inp, chips, cuenta, box);
+    fill();
+  }
+
+  /* ---------- Teclado ---------- */
+  document.addEventListener('keydown', function (e) {
+    var tgt = e.target;
+    if (tgt && tgt.matches && tgt.matches('input, select, textarea')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var key = e.key.toLowerCase(), k = { '1': 0, '2': 1, '3': 2, a: 0, b: 1, c: 2 }[key];
+    if (VIEW === 'quiz' && R) {
+      if (!R.answered) { if (k != null && k < R.order.length) { e.preventDefault(); choose(k); } }
+      else if ((key === 'enter' || key === ' ') && !(tgt && tgt.tagName === 'BUTTON')) { e.preventDefault(); next(); }
+    } else if (VIEW === 'sim' && M) {
+      if (k != null && k < M.orders[M.i].length) { e.preventDefault(); pickSim(k); }
+      else if (key === 'arrowright' && M.i < M.ids.length - 1) { M.i++; renderSim(); }
+      else if (key === 'arrowleft' && M.i > 0) { M.i--; renderSim(); }
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && VIEW === 'home') renderHome();
+  });
+
+  renderHome();
+  setSync(saveLocal());
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+})();
+</script>
+
+</body>
+</html>
